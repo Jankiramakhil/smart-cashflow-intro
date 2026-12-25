@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Cashflow — Small Business Finance &amp; Cashflow</title>
+  <meta name="description" content="Keep cashflow, receivables, and monthly budgets crystal clear. Interactive dark-mode intro UI for Smart Cashflow." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Pre-Entry Smart Cashflow Animation Overlay -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-label="Smart Cashflow intro animation">
+    <button id="skip-intro" class="skip-intro-btn" type="button">Skip Intro &rarr;</button>
+
+    <div class="intro-stage">
+      <div class="intro-logo-wrap">
+        <span class="intro-ring" aria-hidden="true"></span>
+        <span class="brand-mark intro-mark" aria-hidden="true">SC</span>
+      </div>
+
+      <p class="intro-eyebrow">SMALL BUSINESS FINANCIAL HUB</p>
+      <h2 class="intro-title">Smart Cashflow</h2>
+
+      <div class="intro-visual" aria-hidden="true">
+        <svg class="intro-wave" viewBox="0 0 320 72" fill="none">
+          <path
+            class="intro-wave-path"
+            d="M8 56 C 52 54, 68 38, 108 42 C 148 46, 168 20, 212 24 C 248 28, 274 12, 312 10"
+            stroke="url(#cashflowGrad)"
+            stroke-width="3.5"
+            stroke-linecap="round"
+          />
+          <defs>
+            <linearGradient id="cashflowGrad" x1="8" y1="56" x2="312" y2="10" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#34d399" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#34d399" stop-opacity="1" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div class="intro-counter-row">
+          <span class="intro-tag income-text">&#8593; Income</span>
+          <strong id="intro-counter" class="intro-counter tabular">+$0</strong>
+          <span class="intro-tag expense-text">&#8595; Expenses</span>
+        </div>
+      </div>
+
+      <div class="intro-loader-track" aria-hidden="true">
+        <div class="intro-loader-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Smart Cashflow home">
+        <span class="brand-mark" aria-hidden="true">SC</span>
+        <span class="brand-name">Smart Cashflow</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#cashflow-preview">Cashflow Preview</a>
+        <a href="#simulator">Live Simulator</a>
+        <a href="#features">Features</a>
+        <a href="#workflow">How It Works</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          id="replay-intro"
+          class="btn btn-secondary"
+          type="button"
+          title="Replay entrance animation"
+        >
+          Replay Intro
+        </button>
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle light or dark theme"
+        >
+          <svg id="theme-icon-moon" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg id="theme-icon-sun" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <a
+          class="btn btn-secondary"
+          href="https://smart-cashflow.onrender.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Sign in
+        </a>
+        <a
+          class="btn btn-primary"
+          href="https://smart-cashflow.onrender.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open App
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Live Cashflow Intro Preview -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="live-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>SMALL BUSINESS FINANCIAL HUB</span>
+          </div>
+
+          <h1>See every dollar flowing in, going out, and waiting to clear.</h1>
+          <p class="hero-lead">
+            Smart Cashflow turns daily sales, expenses, pending customer invoices, and category budgets into one crystal-clear financial command center.
+          </p>
+
+          <ul class="check-list">
+            <li>
+              <span class="check-badge" aria-hidden="true">&#10003;</span>
+              <span>Real-time monthly income, expense &amp; net balance</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">&#10003;</span>
+              <span>Customer payment tracking with overdue alerts</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">&#10003;</span>
+              <span>Category budget utilization &amp; multi-currency support</span>
+            </li>
+          </ul>
+
+          <div class="hero-cta">
+            <a
+              class="btn btn-primary btn-lg"
+              href="https://smart-cashflow.onrender.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Launch Smart Cashflow
+            </a>
+            <a class="btn btn-secondary btn-lg" href="#simulator">
+              Try Cashflow Simulator
+            </a>
+          </div>
+
+          <div class="trust-strip">
+            <div class="trust-item">
+              <strong class="tabular">99.9%</strong>
+              <span>Instant Ledger Sync</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-item">
+              <strong class="tabular">3+</strong>
+              <span>Currencies Ready</span>
+            </div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-item">
+              <strong class="tabular">0</strong>
+              <span>Spreadsheet Formulas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Cashflow Showcase Card -->
+        <aside id="cashflow-preview" class="cashflow-card" aria-label="Interactive cashflow preview">
+          <div class="card-header">
+            <div>
+              <span class="card-eyebrow">LIVE CASHFLOW SNAPSHOT</span>
+              <h2 class="card-title">Monthly Cashflow Overview</h2>
+            </div>
+
+            <div class="controls-row">
+              <div class="segmented" role="group" aria-label="Period selector">
+                <button type="button" class="seg-btn active" data-period="6m">6M</button>
+                <button type="button" class="seg-btn" data-period="q4">Q4</button>
+              </div>
+              <div class="segmented" role="group" aria-label="Currency selector">
+                <button type="button" class="seg-btn active" data-currency="USD">$</button>
+                <button type="button" class="seg-btn" data-currency="EUR">&euro;</button>
+                <button type="button" class="seg-btn" data-currency="INR">&#8377;</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Net Margin Highlight Bar -->
+          <div class="net-banner">
+            <div>
+              <span class="net-banner-label">Net Cashflow This Period</span>
+              <strong id="kpi-balance" class="net-banner-value tabular">+$10,530</strong>
+            </div>
+            <span id="net-margin-badge" class="margin-badge tabular">+42.4% Net Margin</span>
+          </div>
+
+          <!-- 3 Supporting KPI Pills -->
+          <div class="kpi-grid kpi-grid-3">
+            <div class="kpi-box">
+              <span class="kpi-label">Income</span>
+              <strong id="kpi-income" class="kpi-value tabular income-text">$24,850</strong>
+              <span class="kpi-delta positive">+12.4% vs last mo</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Expenses</span>
+              <strong id="kpi-expense" class="kpi-value tabular expense-text">$14,320</strong>
+              <span class="kpi-delta negative">-3.1% controlled</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">Pending</span>
+              <strong id="kpi-pending" class="kpi-value tabular warning-text">$3,180</strong>
+              <span class="kpi-delta warning">2 overdue alerts</span>
+            </div>
+          </div>
+
+          <!-- Cashflow Bars Chart -->
+          <div class="chart-panel">
+            <div class="chart-header">
+              <span id="chart-title" class="chart-title">6-Month Income vs. Expenses</span>
+              <div class="chart-legend">
+                <span class="legend-item"><i class="dot income-dot"></i>Income</span>
+                <span class="legend-item"><i class="dot expense-dot"></i>Expenses</span>
+              </div>
+            </div>
+
+            <div id="cashflow-bars" class="bars-grid" role="img" aria-label="Income and expense cashflow bar chart">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div id="chart-tooltip" class="chart-focus-bar tabular">
+              Hover or tap a month to inspect net cashflow breakdown.
+            </div>
+          </div>
+
+          <!-- Receivables & Budget Strip -->
+          <div class="mini-split">
+            <div class="mini-panel">
+              <div class="mini-head">
+                <span>Receivables Watch</span>
+                <span class="status-pill overdue">Overdue</span>
+              </div>
+              <div class="mini-row">
+                <span>Apex Retail #1042</span>
+                <strong id="mini-overdue" class="tabular">$1,450</strong>
+              </div>
+              <div class="mini-row">
+                <span>Northstar Studio #1048</span>
+                <span class="status-pill pending">Pending</span>
+              </div>
+            </div>
+
+            <div class="mini-panel">
+              <div class="mini-head">
+                <span>Operations Budget</span>
+                <span class="tabular muted-text">72% used</span>
+              </div>
+              <div class="progress-track" aria-label="Operations budget 72% used">
+                <div class="progress-fill" style="width: 72%;"></div>
+              </div>
+              <div class="mini-row">
+                <span class="muted-text">Remaining</span>
+                <strong id="mini-remaining" class="tabular">$1,680</strong>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Interactive Cashflow Simulator -->
+    <section id="simulator" class="simulator-section">
+      <div class="container">
+        <div class="sim-card">
+          <div class="sim-copy">
+            <p class="eyebrow">INTERACTIVE PREVIEW</p>
+            <h2>Test your monthly cashflow in seconds.</h2>
+            <p class="muted-text">
+              Pick a business profile or adjust your monthly sales and expenses to see how Smart Cashflow calculates your net margin and budget headroom.
+            </p>
+
+            <div class="preset-row" role="group" aria-label="Business presets">
+              <button type="button" class="preset-btn active" data-preset="retail">Retail Shop</button>
+              <button type="button" class="preset-btn" data-preset="agency">Creative Agency</button>
+              <button type="button" class="preset-btn" data-preset="saas">SaaS Studio</button>
+            </div>
+          </div>
+
+          <div class="sim-controls">
+            <label class="slider-group">
+              <div class="slider-head">
+                <span>Monthly Sales (Income)</span>
+                <strong id="sim-income-val" class="tabular income-text">$24,000</strong>
+              </div>
+              <input id="sim-income" type="range" min="2000" max="60000" step="500" value="24000" />
+            </label>
+
+            <label class="slider-group">
+              <div class="slider-head">
+                <span>Monthly Expenses</span>
+                <strong id="sim-expense-val" class="tabular expense-text">$14,000</strong>
+              </div>
+              <input id="sim-expense" type="range" min="1000" max="50000" step="500" value="14000" />
+            </label>
+
+            <div class="sim-result-box">
+              <div>
+                <span class="kpi-label">Projected Net Cashflow</span>
+                <strong id="sim-net" class="sim-net-value tabular">+$10,000</strong>
+              </div>
+              <span id="sim-status" class="status-pill paid">Healthy Surplus</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section id="features" class="features-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">BUILT FOR CLARITY</p>
+          <h2>Everything your cashflow needs, without spreadsheet clutter.</h2>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon income-bg" aria-hidden="true">&#8593;</div>
+            <h3>Income &amp; Expense Ledger</h3>
+            <p>Log daily sales and operating expenses in seconds and watch your net monthly balance update immediately.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon warning-bg" aria-hidden="true">&#9201;</div>
+            <h3>Receivables &amp; Overdue Alerts</h3>
+            <p>Track paid, pending, and overdue customer invoices by due date so no receivable slips through the cracks.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon brand-bg" aria-hidden="true">&#9635;</div>
+            <h3>Category Budget Limits</h3>
+            <p>Set monthly spending caps per category with clear ok, warning, and over-budget visual indicators.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon neutral-bg" aria-hidden="true">&#9680;</div>
+            <h3>Multi-Currency &amp; Dark Mode</h3>
+            <p>Work comfortably in dark or light theme with tabular-numeral precision across currencies and devices.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="workflow" class="workflow-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">THREE-STEP WORKFLOW</p>
+          <h2>From sign-in to clear cashflow decisions in under a minute.</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>Record Sales &amp; Expenses</h3>
+            <p>Add incoming revenue and outgoing costs with dates and notes to keep your ledger current.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>Monitor Pending Payments</h3>
+            <p>Spot upcoming and overdue customer payments early to protect your working capital.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>Stay Within Monthly Budgets</h3>
+            <p>Compare actual spend against category limits and adjust before margins tighten.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="cta-banner-section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <p class="eyebrow">READY TO START</p>
+            <h2>Open your Smart Cashflow workspace today.</h2>
+            <p class="muted-text">Sign in or create an account to start tracking live business cashflow.</p>
+          </div>
+          <div class="cta-actions">
+            <a
+              class="btn btn-primary btn-lg"
+              href="https://smart-cashflow.onrender.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Go to Smart Cashflow
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand-inline">
+        <span class="brand-mark sm" aria-hidden="true">SC</span>
+        <span>Smart Cashflow — Small Business Financial Hub</span>
+      </div>
+      <a
+        href="https://smart-cashflow.onrender.com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        smart-cashflow.onrender.com
+      </a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
